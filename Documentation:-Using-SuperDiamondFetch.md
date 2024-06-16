@@ -1,6 +1,6 @@
 Here you will learn how to use SuperDiamondFetch.
 
-here you can see an example:  
+here you can see an example (this contains default params that will be automatically filled if not given.):  
 `var resp = await SuperDiamondFetch("https://example.com/api/endpoint",{`  
                 `method: "GET", //POST, GET_CURL (The GET Request in curl. may not function correctly), HEAD, OPTIONS, CONNECT, GET`  
                 `body: "", //The body data. type determined By bodyType.`  
