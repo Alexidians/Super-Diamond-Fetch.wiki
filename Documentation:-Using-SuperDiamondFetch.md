@@ -1,6 +1,6 @@
 Here you will learn how to use SuperDiamondFetch.
 
-here you can see an example (this contains default params that will be automatically filled if not given.):  
+here you can see an example:  
 `var resp = await SuperDiamondFetch("https://example.com/api/endpoint",{`  
                 `method: "GET", //POST, GET_CURL (The GET Request in curl. may not function correctly), HEAD, OPTIONS, CONNECT, GET`  
                 `body: "", //The body data. type determined By bodyType.`  
@@ -29,7 +29,7 @@ Now the response:
     `"ok": true, //whether or not the request is sucesfull. true, false`  
     `"status": 200, //status code of request`  
     `"statusText": "OK", //status text of request. "OK", "Error"`  
-    `"url": "https://example.com/api/endpoint", //the requested url. NOTE: http://example.com/api/endpoint isnt the real url. that was used to get this object. just example. you will get requested urls.`  
+    `"url": "https://example.com/api/endpoint", //the requested url.`  
     `"headers": {`  
         `"string": "HTTP/1.1 301 Moved Permanently\r\nServer: nginx\r\nDate: Sun, 16 Jun 2024 14:58:27 GMT\r\nContent-Type: text/html; charset=iso-8859-1\r\nContent-Length: 309\r\nConnection: close\r\nLocation: http://example.com/api/endpoint\r\nCache-Control: max-age=0\r\nExpires: Sun, 16 Jun 2024 14:58:27 GMT",`  
         `"array": [`  
@@ -55,7 +55,7 @@ Now the response:
             `"Expires": "Sun, 16 Jun 2024 14:58:27 GMT"`  
         `}`  
     `},`  
-    `"body": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>301 Moved Permanently</title>\n</head><body>\n<h1>Moved Permanently</h1>\n<p>The document has moved <a href=\"http://example.com/api/endpoint\">here</a>.</p>\n<hr>\n<address>Apache Server at http://example.com/api/endpoint Port 443</address>\n</body></html>\n",`  
+    `"body": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>301 Moved Permanently</title>\n</head><body>\n<h1>Moved Permanently</h1>\n<p>The document has moved <a href=\"https://example.com/api/endpoint\">here</a>.</p>\n<hr>\n<address>Apache Server at http://example.com/api/endpoint Port 443</address>\n</body></html>\n",`  
     `"reader": { //functions to read the data by type`  
       `"arrayBuffer": function(),`  
       `"blob": function(),`  
@@ -66,3 +66,10 @@ Now the response:
     `},`  
     `"SuperDiamondFetch": fetchResp() //this will contain the response of the request sent to the SuperDiamondFetch procesor.`  
 `}`  
+
+
+Notes:  
+where diplsaying the function. it contains default params that will be automatically filled if not given.  
+the example response has a different url requested. in code. it will get the real url requested.  
+the chaching feature does not store the "SuperDiamondFetch" property of response.  
+autoretry integration requires the AutoRetry extension "SuperDiamondFetch".  
